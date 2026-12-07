@@ -172,3 +172,9 @@ cython_debug/
 
 # PyPI configuration file
 .pypirc
+
+# Project datasets and trained Spark model binaries
+data/raw/
+data/processed/
+artifacts/models/
+
