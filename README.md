@@ -4,13 +4,13 @@
 
 **Thai Hoc Nguyen** and **Xuan Thi Tran**
 
-[![ICTA 2024](https://img.shields.io/badge/Paper_%C2%B7_ICTA_2024-2563EB?style=flat&logo=googlescholar&logoColor=white)](https://books.google.com.vn/books?hl=vi&lr=&id=U7VNEQAAQBAJ&oi=fnd&pg=PA151&ots=nVD6xihs4e&sig=0ttGfynVgVQVw_Xn1QdzW0_babM&redir_esc=y#v=onepage&q&f=false)
+[![ICTA 2024](https://img.shields.io/badge/Paper_%C2%B7_ICTA_2024-4285F4?style=flat&logo=googlescholar&logoColor=white)](https://books.google.com.vn/books?hl=vi&lr=&id=U7VNEQAAQBAJ&oi=fnd&pg=PA151&ots=nVD6xihs4e&sig=0ttGfynVgVQVw_Xn1QdzW0_babM&redir_esc=y#v=onepage&q&f=false)
 
-[![Python](https://img.shields.io/badge/Python_3.9+-1E293B?style=flat&logo=python)](https://www.python.org/)
-[![Hadoop](https://img.shields.io/badge/Apache_Hadoop-1E293B?style=flat&logo=apachehadoop)](https://hadoop.apache.org/)
-[![Spark](https://img.shields.io/badge/Apache_Spark-1E293B?style=flat&logo=apachespark)](https://spark.apache.org/)
-[![scikit-learn](https://img.shields.io/badge/scikit--learn-1E293B?style=flat&logo=scikitlearn)](https://scikit-learn.org/)
-[![DVC](https://img.shields.io/badge/DVC-1E293B?style=flat&logo=dvc)](https://dvc.org/)
+[![Python](https://img.shields.io/badge/Python_3.9+-3776AB?style=flat&logo=python&logoColor=white)](https://www.python.org/)
+[![Hadoop](https://img.shields.io/badge/Apache_Hadoop-FFCC00?style=flat&logo=apachehadoop&logoColor=black)](https://hadoop.apache.org/)
+[![Spark](https://img.shields.io/badge/Apache_Spark-E25A1C?style=flat&logo=apachespark&logoColor=white)](https://spark.apache.org/)
+[![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat&logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
+[![DVC](https://img.shields.io/badge/DVC-945DD6?style=flat&logo=dvc&logoColor=white)](https://dvc.org/)
 
 </div>
 
@@ -21,8 +21,6 @@ The focus of many companies is to provide the best products and services to attr
 The RFM model-referring to **Recency**, **Frequency**, and **Monetary** value-is an effective technique to expose valuable insights into customer behavior. Combining the K-Means clustering algorithm with RFM analysis offers a promising solution for customer segmentation.
 
 With the continuous growth of transaction data, deploying a machine learning segmentation pipeline on a Big Data system is essential. Hadoop and Apache Spark are among the most widely adopted Big Data storage and processing frameworks. In this study, we propose an automatic machine learning-based customer segmentation solution built on Apache Spark with customer transaction data stored in HDFS.
-
----
 
 ## ⚙️ Environment Setup
 
@@ -63,8 +61,6 @@ To reproduce experiments in distributed HDFS/YARN mode (`spark.mode: "hdfs"` in 
 
 > **Note:** Running PySpark stages (`transform`, `train`, `evaluate`) requires a Java Runtime (JDK 8/11/17) installed on your system.
 
----
-
 ## 📁 Repository Structure
 
 ```text
@@ -88,8 +84,6 @@ rfm-segmentation-ml/
 │   └── utils/                  # Logging and I/O helpers
 └── tests/                      # Unit tests
 ```
-
----
 
 ## 🚀 Running the Pipeline
 
@@ -135,8 +129,6 @@ ruff check .    # Lint & PEP8 check
 pytest -v       # Run unit tests
 ```
 
----
-
 ## 📊 Experimental Results
 
 K-Means clustering is evaluated over $k \in [2, 9]$ using the Silhouette score (`artifacts/results/silhouette_scores.json`):
@@ -148,8 +140,6 @@ K-Means clustering is evaluated over $k \in [2, 9]$ using the Silhouette score (
 <div align="center">
   <img src="artifacts/results/silhouette_scores.png" alt="Silhouette Scores for K-Means" width="75%" />
 </div>
-
----
 
 ## 🤝 Contributing
 
