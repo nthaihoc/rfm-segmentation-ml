@@ -1,40 +1,44 @@
 stages:
-  start-hadoop:
-    cmd:
-      - start-dfs.sh
-      - start-yarn.sh
-  
-  start-spark:
-    cmd:
-      - start-master.sh
-
-  install_library:
-    cmd:
-      - pip3 install -r ~/project-icta/project-test/requirement.txt --break-system-packages
-  
-  ingestion_data:
-    cmd:
-      - cd ~/project-icta/project-test/
-      - python3 src/icta/pipeline/stage_01_ingestion_data.py
-
+  ingest:
+    cmd: python3 -m src.pipeline.runner --config params.yaml --stage ingest
     deps:
-      - src/icta/pipeline/stage_01_ingestion_data.py
-      - src/icta/components/ingestion_data.py
-    
+      - src/data/rfm_preprocessing.py
+      - src/config.py
+      - data/raw/final-customer.csv
+    params:
+      - data
     outs:
-      - datasets/rfm-customer.csv
+      - data/processed/rfm-customer.csv
 
-  create_and_put_data:
-    cmd:
-      - cd ~hadoop && bin/hdfs dfs -mkdir /nthaihoc/data
-      - bin/hdfs dfs -put -f ~/project-icta/project-test/datasets/rfm-customer.csv /nthaihoc/data
-
-  train_and_evaluate_model:
-    cmd:
-      - cd ~
-      - spark-submit --master yarn --deploy-mode client main.py
-
+  transform:
+    cmd: python3 -m src.pipeline.runner --config params.yaml --stage transform
     deps:
-      - src/icta/components/spark_session.py
-      - src/icta/components/train_model.py
-      - src/icta/components/evaluate_model.py
+      - src/spark/transformer.py
+      - src/config.py
+      - data/processed/rfm-customer.csv
+    params:
+      - spark
+      - model.features_col
+
+  train:
+    cmd: python3 -m src.pipeline.runner --config params.yaml --stage train
+    deps:
+      - src/models/trainer.py
+      - src/config.py
+    params:
+      - spark
+      - model
+
+  evaluate:
+    cmd: python3 -m src.pipeline.runner --config params.yaml --stage evaluate
+    deps:
+      - src/models/evaluator.py
+      - src/config.py
+    params:
+      - spark
+      - model
+      - evaluation
+    outs:
+      - artifacts/results/silhouette_scores.json
+      - artifacts/results/silhouette_scores.png
+      - artifacts/results/cluster_profiles.csv

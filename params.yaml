@@ -1,0 +1,28 @@
+data:
+  raw_path: "data/raw/final-customer.csv"
+  processed_path: "data/processed/rfm-customer.csv"
+  frequency_agg: "count" # "count" or "nunique"
+  filter_positive_transactions: true
+
+spark:
+  app_name: "RFM-Customer-Segmentation"
+  mode: "local" # "local" or "hdfs"
+  master: "local[*]" # e.g., "local[*]" or "yarn"
+  hdfs_uri: "hdfs://localhost:9000"
+  hdfs_input_path: "/nthaihoc/data/rfm-customer.csv"
+  hdfs_parquet_path: "/nthaihoc/data/train-pyspark.parquet"
+  local_parquet_path: "data/processed/train-pyspark.parquet"
+
+model:
+  k_min: 2
+  k_max: 9
+  seed: 42
+  features_col: "scaled_features"
+  prediction_col: "prediction"
+  models_dir: "artifacts/models"
+
+evaluation:
+  results_dir: "artifacts/results"
+  scores_filename: "silhouette_scores.json"
+  plot_filename: "silhouette_scores.png"
+  profiles_filename: "cluster_profiles.csv"
