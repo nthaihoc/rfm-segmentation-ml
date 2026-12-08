@@ -177,4 +177,4 @@ cython_debug/
 data/raw/
 data/processed/
 artifacts/models/
-
+.DS_Store
